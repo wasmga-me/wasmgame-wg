@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Classic Flash Games in Native WebAssembly (wasmgame-wg)</title>
+<style>
+  :root {
+    --bg: #0f131d;
+    --panel: #171d2b;
+    --panel2: #1f2739;
+    --border: #2c3750;
+    --text: #eef2fb;
+    --muted: #98a6c4;
+    --accent: #ffd166;
+    --ok: #5be49b;
+    --bad: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    height: 100vh;
+    overflow: hidden;
+  }
+  aside {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  aside header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  aside header h1 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: var(--accent);
+  }
+  aside header input {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+  }
+  #game-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+  }
+  .game-item {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+  .game-item:hover { background: var(--panel2); }
+  .game-item.active {
+    background: var(--panel2);
+    border-color: var(--accent);
+  }
+  .game-item small { color: var(--muted); font-size: 11px; }
+  main {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #toolbar {
+    padding: 10px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  #toolbar h2 { margin: 0 8px 0 0; font-size: 16px; }
+  button, select {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.primary {
+    background: var(--accent);
+    color: #161820;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  #hud {
+    margin-left: auto;
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  #hud strong { color: var(--text); }
+  #stage-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    max-width: 1120px;
+    max-height: 760px;
+    background: #090c12;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    touch-action: none;
+    outline: none;
+  }
+  #banner {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 19, 29, 0.9);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Flash -> Native Wasm (30)</h1>
+    <input id="filter" placeholder="Filter 30 classic games..." />
+  </header>
+  <div id="game-list"></div>
+</aside>
+<main>
+  <div id="toolbar">
+    <h2 id="title">Select a game</h2>
+    <span id="options"></span>
+    <button class="primary" id="btn-restart">New Run</button>
+    <button id="btn-pause">Pause</button>
+    <button id="btn-save">Save</button>
+    <button id="btn-load">Load</button>
+    <div id="hud">
+      <span>Score: <strong id="score">0</strong></span>
+      <span>Best: <strong id="best">0</strong></span>
+      <span id="status-pill">Ready</span>
+    </div>
+  </div>
+  <div id="stage-wrap">
+    <canvas id="screen" tabindex="0"></canvas>
+    <div id="banner">Arrows / WASD move · Space / Z = A · X / Shift = B · R = Restart · Mouse / Touch / Wheel supported</div>
+  </div>
+</main>
+<script>
+const EV_BLIP = 1, EV_HIT = 2, EV_LOSE = 4, EV_GAMEOVER = 8, EV_LEVEL = 16, EV_WIN = 32;
+const B_UP = 1, B_DOWN = 2, B_LEFT = 4, B_RIGHT = 8, B_A = 16, B_B = 32;
+
+const canvas = document.getElementById("screen");
+const ctx = canvas.getContext("2d");
+const listEl = document.getElementById("game-list");
+const filterEl = document.getElementById("filter");
+const titleEl = document.getElementById("title");
+const optionsEl = document.getElementById("options");
+const scoreEl = document.getElementById("score");
+const bestEl = document.getElementById("best");
+const statusEl = document.getElementById("status-pill");
+
+let catalog = null;
+let curEntry = null;
+let mod = null;
+let imgData = null;
+let rafId = 0;
+let lastTs = 0;
+let paused = false;
+let heldMask = 0;
+let audioCtx = null;
+
+function beep(freq, dur, type = "sine", vol = 0.06) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + dur);
+  } catch (_) {}
+}
+
+function playEvents(ev) {
+  if (!ev) return;
+  if (ev & EV_BLIP) beep(520, 0.05, "triangle", 0.04);
+  if (ev & EV_HIT) beep(760, 0.08, "square", 0.05);
+  if (ev & EV_LEVEL) beep(880, 0.14, "triangle", 0.07);
+  if (ev & EV_WIN) beep(1046, 0.25, "sine", 0.08);
+  if (ev & EV_LOSE) beep(190, 0.22, "sawtooth", 0.06);
+}
+
+function resizeCanvas() {
+  if (!mod) return;
+  const r = canvas.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(64, Math.round(r.width * dpr));
+  const h = Math.max(64, Math.round(r.height * dpr));
+  if (mod.wg_dpr) mod.wg_dpr(Math.round(dpr * 100));
+  if (w !== canvas.width || h !== canvas.height) {
+    mod.wg_resize(w, h);
+    canvas.width = mod.wg_w();
+    canvas.height = mod.wg_h();
+    imgData = null;
+  }
+}
+
+function blit() {
+  if (!mod) return;
+  const w = mod.wg_w(), h = mod.wg_h();
+  if (!imgData || imgData.width !== w || imgData.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+    imgData = new ImageData(new Uint8ClampedArray(mod.memory.buffer, mod.wg_fb(), w * h * 4), w, h);
+  } else {
+    imgData = new ImageData(new Uint8ClampedArray(mod.memory.buffer, mod.wg_fb(), w * h * 4), w, h);
+  }
+  ctx.putImageData(imgData, 0, 0);
+}
+
+function updateHud() {
+  if (!mod || !curEntry) return;
+  const s = mod.wg_score() >>> 0;
+  scoreEl.textContent = s;
+  const key = "wg_best_" + curEntry.id;
+  let b = Number(localStorage.getItem(key) || "0");
+  if (s > b) {
+    b = s;
+    localStorage.setItem(key, String(b));
+    if (mod.wg_best) mod.wg_best(b);
+  }
+  bestEl.textContent = b;
+  if (mod.wg_over && mod.wg_over() === 1) {
+    statusEl.textContent = mod.wg_won && mod.wg_won() === 1 ? "WON!" : "GAME OVER";
+    statusEl.style.color = mod.wg_won && mod.wg_won() === 1 ? "var(--ok)" : "var(--bad)";
+  } else if (paused) {
+    statusEl.textContent = "Paused";
+    statusEl.style.color = "var(--accent)";
+  } else {
+    statusEl.textContent = "Playing";
+    statusEl.style.color = "var(--ok)";
+  }
+}
+
+function loop(ts) {
+  rafId = requestAnimationFrame(loop);
+  if (!mod || paused) return;
+  const dt = lastTs ? Math.min(100, Math.max(0, Math.round(ts - lastTs))) : 16;
+  lastTs = ts;
+  const ev = mod.wg_frame(heldMask, dt);
+  playEvents(ev);
+  if (!mod.wg_drawn || mod.wg_drawn() === 1) blit();
+  updateHud();
+}
+
+async function loadGame(entry) {
+  cancelAnimationFrame(rafId);
+  curEntry = entry;
+  paused = false;
+  heldMask = 0;
+  lastTs = 0;
+  document.querySelectorAll(".game-item").forEach((el) => el.classList.toggle("active", el.dataset.id === entry.id));
+  titleEl.textContent = entry.title;
+  optionsEl.innerHTML = "";
+
+  const resp = await fetch(`./out/${entry.id}/${entry.id}.wasm`);
+  const buf = await resp.arrayBuffer();
+  let instMem = null;
+  const { instance } = await WebAssembly.instantiate(buf, {
+    env: {
+      wg_panic(ptr, len) {
+        const msg = instMem ? new TextDecoder().decode(new Uint8Array(instMem.buffer, ptr, len)) : "panic";
+        alert(`${entry.title} panicked: ${msg}`);
+        throw new Error(msg);
+      },
+    },
+  });
+  mod = instance.exports;
+  instMem = mod.memory;
+  if (mod.wg_lang) mod.wg_lang(0x6e65);
+  const b = Number(localStorage.getItem("wg_best_" + entry.id) || "0");
+  if (mod.wg_best) mod.wg_best(b);
+
+  (entry.setup || []).forEach((opt, idx) => {
+    const sel = document.createElement("select");
+    const choices = opt.levels ? Array.from({ length: opt.levels }, (_, i) => `Level ${i + 1}`) : opt.choices;
+    choices.forEach((label, ci) => {
+      const o = document.createElement("option");
+      o.value = String(ci);
+      o.textContent = `${opt.label}: ${label}`;
+      sel.appendChild(o);
+    });
+    sel.onchange = () => {
+      mod.wg_option(idx, Number(sel.value));
+      mod.wg_init((Math.random() * 0xffffffff) >>> 0);
+      mod.wg_frame(0, 0);
+      blit();
+      canvas.focus();
+    };
+    optionsEl.appendChild(sel);
+  });
+
+  mod.wg_init((Math.random() * 0xffffffff) >>> 0);
+  imgData = null;
+  resizeCanvas();
+  mod.wg_frame(0, 0);
+  blit();
+  updateHud();
+  canvas.focus();
+  rafId = requestAnimationFrame(loop);
+}
+
+function keyBit(code) {
+  switch (code) {
+    case "ArrowUp": case "KeyW": return B_UP;
+    case "ArrowDown": case "KeyS": return B_DOWN;
+    case "ArrowLeft": case "KeyA": return B_LEFT;
+    case "ArrowRight": case "KeyD": return B_RIGHT;
+    case "Space": case "KeyZ": case "Enter": return B_A;
+    case "KeyX": case "ShiftLeft": case "ShiftRight": return B_B;
+    default: return 0;
+  }
+}
+
+window.addEventListener("keydown", (e) => {
+  if (!mod || document.activeElement === filterEl) return;
+  const bit = keyBit(e.code);
+  if (bit) { heldMask |= bit; e.preventDefault(); }
+  if (mod.wg_key && e.key && e.key.length === 1) {
+    mod.wg_key(e.key.toLowerCase().charCodeAt(0));
+  } else if (mod.wg_key && (e.key === "Backspace" || e.key === "Delete")) {
+    mod.wg_key(e.key === "Backspace" ? 8 : 127);
+  }
+});
+window.addEventListener("keyup", (e) => {
+  const bit = keyBit(e.code);
+  if (bit) heldMask &= ~bit;
+});
+
+function pointerEvent(e, buttons) {
+  if (!mod || !mod.wg_mouse) return;
+  const r = canvas.getBoundingClientRect();
+  const sx = Math.round((e.clientX - r.left) * (canvas.width / r.width));
+  const sy = Math.round((e.clientY - r.top) * (canvas.height / r.height));
+  const touchBit = e.pointerType === "touch" ? 8 : 0;
+  mod.wg_mouse(sx, sy, buttons | touchBit);
+}
+let mouseBtns = 0;
+canvas.addEventListener("pointerdown", (e) => {
+  canvas.focus();
+  canvas.setPointerCapture(e.pointerId);
+  mouseBtns = e.buttons & 7;
+  pointerEvent(e, mouseBtns);
+});
+canvas.addEventListener("pointermove", (e) => {
+  mouseBtns = e.buttons & 7;
+  pointerEvent(e, mouseBtns);
+});
+canvas.addEventListener("pointerup", (e) => {
+  mouseBtns = e.buttons & 7;
+  pointerEvent(e, mouseBtns);
+});
+canvas.addEventListener("pointerleave", () => {
+  if (mod && mod.wg_mouse && mouseBtns === 0) mod.wg_mouse(-1, -1, 0);
+});
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+canvas.addEventListener("wheel", (e) => {
+  if (!mod || !mod.wg_wheel) return;
+  e.preventDefault();
+  mod.wg_wheel(Math.round((e.deltaY / 33) * 100));
+}, { passive: false });
+
+document.getElementById("btn-restart").onclick = () => {
+  if (!mod) return;
+  paused = false;
+  mod.wg_init((Math.random() * 0xffffffff) >>> 0);
+  mod.wg_frame(0, 0);
+  blit();
+  updateHud();
+  canvas.focus();
+};
+document.getElementById("btn-pause").onclick = () => {
+  paused = !paused;
+  updateHud();
+  canvas.focus();
+};
+document.getElementById("btn-save").onclick = () => {
+  if (!mod || !curEntry) return;
+  const sz = mod.wg_state_size();
+  const bytes = new Uint8Array(mod.memory.buffer, mod.wg_state(), sz);
+  localStorage.setItem("wg_save_" + curEntry.id, btoa(String.fromCharCode(...bytes)));
+  statusEl.textContent = "Saved";
+};
+document.getElementById("btn-load").onclick = () => {
+  if (!mod || !curEntry) return;
+  const raw = localStorage.getItem("wg_save_" + curEntry.id);
+  if (!raw) return;
+  const bin = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+  if (bin.length !== mod.wg_state_size()) return;
+  new Uint8Array(mod.memory.buffer, mod.wg_state(), bin.length).set(bin);
+  mod.wg_state_loaded();
+  mod.wg_frame(0, 0);
+  blit();
+  updateHud();
+};
+window.addEventListener("resize", () => {
+  resizeCanvas();
+  if (mod) { mod.wg_frame(0, 0); blit(); }
+});
+
+function renderList(q = "") {
+  if (!catalog) return;
+  listEl.innerHTML = "";
+  const ql = q.trim().toLowerCase();
+  catalog.games.filter((g) => g.title.toLowerCase().includes(ql) || g.id.includes(ql)).forEach((g, i) => {
+    const b = document.createElement("button");
+    b.className = "game-item" + (curEntry && curEntry.id === g.id ? " active" : "");
+    b.dataset.id = g.id;
+    b.innerHTML = `<span>${i + 1}. ${g.title}</span><small>${g.genre}</small>`;
+    b.onclick = () => loadGame(g);
+    listEl.appendChild(b);
+  });
+}
+filterEl.oninput = () => renderList(filterEl.value);
+
+fetch("./catalog.json").then((r) => r.json()).then((cat) => {
+  catalog = cat;
+  renderList();
+  if (cat.games.length) loadGame(cat.games[0]);
+});
+</script>
+</body>
+</html>

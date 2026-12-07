@@ -1,0 +1,708 @@
+{
+  "games": [
+    {
+      "id": "helicopter",
+      "title": "Helicopter Game",
+      "genre": "Arcade",
+      "flash_archive_id": "helicoptergame_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Speed",
+          "choices": [
+            "Classic",
+            "Turbo"
+          ]
+        }
+      ],
+      "stats": [
+        "Distance",
+        "Best",
+        "Time"
+      ]
+    },
+    {
+      "id": "lunar-lander",
+      "title": "Lunar Lander",
+      "genre": "Physics",
+      "flash_archive_id": "flash_lunar-lander",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Level",
+          "levels": 5
+        }
+      ],
+      "stats": [
+        "Fuel",
+        "Landings",
+        "Time"
+      ]
+    },
+    {
+      "id": "cubefield",
+      "title": "Cubefield",
+      "genre": "3D Dodge",
+      "flash_archive_id": "cubefield_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": true,
+      "setup": [
+        {
+          "label": "Mode",
+          "choices": [
+            "Classic",
+            "Master"
+          ]
+        }
+      ],
+      "stats": [
+        "Round",
+        "Dodged",
+        "Time"
+      ]
+    },
+    {
+      "id": "avalanche",
+      "title": "Avalanche",
+      "genre": "Arcade",
+      "flash_archive_id": "avalanche_game",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Difficulty",
+          "choices": [
+            "Easy",
+            "Normal",
+            "Hard",
+            "Insane"
+          ]
+        }
+      ],
+      "stats": [
+        "Height",
+        "Crates",
+        "Time"
+      ]
+    },
+    {
+      "id": "dont-shoot-puppy",
+      "title": "Don't Shoot the Puppy",
+      "genre": "Novelty",
+      "flash_archive_id": "noshootpuppy_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Start Level",
+          "levels": 15
+        }
+      ],
+      "stats": [
+        "Level",
+        "Alerts",
+        "Time"
+      ]
+    },
+    {
+      "id": "pingu-throw",
+      "title": "Yeti Sports: Pingu Throw",
+      "genre": "Launch",
+      "flash_archive_id": "yetisports1_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Mode",
+          "choices": [
+            "Classic",
+            "Low-G"
+          ]
+        }
+      ],
+      "stats": [
+        "Distance",
+        "Best",
+        "Throws"
+      ]
+    },
+    {
+      "id": "cannon-launch",
+      "title": "Kitten Cannon",
+      "genre": "Launch",
+      "flash_archive_id": "flash_kitten_canons",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Cannon",
+          "choices": [
+            "Standard",
+            "Heavy"
+          ]
+        }
+      ],
+      "stats": [
+        "Distance",
+        "Altitude",
+        "Time"
+      ]
+    },
+    {
+      "id": "bowman",
+      "title": "Bowman 2",
+      "genre": "Artillery",
+      "flash_archive_id": "bowman2_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Mode",
+          "choices": [
+            "vs CPU",
+            "Practice"
+          ]
+        }
+      ],
+      "stats": [
+        "Hits",
+        "Shots",
+        "Accuracy%"
+      ]
+    },
+    {
+      "id": "artillery-tanks",
+      "title": "Tanks",
+      "genre": "Artillery",
+      "flash_archive_id": "tanks_flashgame",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Difficulty",
+          "choices": [
+            "Normal",
+            "Hard"
+          ]
+        }
+      ],
+      "stats": [
+        "Damage",
+        "Shots",
+        "Wins"
+      ]
+    },
+    {
+      "id": "line-rider",
+      "title": "Line Rider",
+      "genre": "Sandbox",
+      "flash_archive_id": "flash_Line_Rider_2",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Track",
+          "choices": [
+            "Hill",
+            "Loop",
+            "Blank"
+          ]
+        }
+      ],
+      "stats": [
+        "Distance",
+        "Top Speed",
+        "Lines"
+      ]
+    },
+    {
+      "id": "fishy",
+      "title": "Fishy!",
+      "genre": "Survival",
+      "flash_archive_id": "flash_fishy",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Difficulty",
+          "choices": [
+            "Normal",
+            "Frenzy"
+          ]
+        }
+      ],
+      "stats": [
+        "Size",
+        "Eaten",
+        "Time"
+      ]
+    },
+    {
+      "id": "pac-maze",
+      "title": "Pac-Man (Flash)",
+      "genre": "Maze",
+      "flash_archive_id": "pacman_flash_202011",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": true,
+      "setup": [
+        {
+          "label": "Speed",
+          "choices": [
+            "Normal",
+            "Fast"
+          ]
+        }
+      ],
+      "stats": [
+        "Dots",
+        "Level",
+        "Ghosts"
+      ]
+    },
+    {
+      "id": "invaders",
+      "title": "Space Invaders (Flash)",
+      "genre": "Shooter",
+      "flash_archive_id": "space_invaders_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Difficulty",
+          "choices": [
+            "Arcade",
+            "Hard"
+          ]
+        }
+      ],
+      "stats": [
+        "Wave",
+        "Kills",
+        "Accuracy%"
+      ]
+    },
+    {
+      "id": "asteroids",
+      "title": "Asteroids (Flash)",
+      "genre": "Shooter",
+      "flash_archive_id": "asteroids_swf",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Difficulty",
+          "choices": [
+            "Classic",
+            "Hyper"
+          ]
+        }
+      ],
+      "stats": [
+        "Wave",
+        "Rocks",
+        "Time"
+      ]
+    },
+    {
+      "id": "frogger",
+      "title": "Frogger (Flash)",
+      "genre": "Arcade",
+      "flash_archive_id": "frogger_swf",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": true,
+      "setup": [
+        {
+          "label": "Traffic",
+          "choices": [
+            "Normal",
+            "Rush"
+          ]
+        }
+      ],
+      "stats": [
+        "Level",
+        "Crossings",
+        "Time"
+      ]
+    },
+    {
+      "id": "curveball",
+      "title": "Curveball",
+      "genre": "3D Sports",
+      "flash_archive_id": "curveball_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Speed",
+          "choices": [
+            "Standard",
+            "Pro"
+          ]
+        }
+      ],
+      "stats": [
+        "Level",
+        "Rally",
+        "Accuracy%"
+      ]
+    },
+    {
+      "id": "jezzball",
+      "title": "JezzBall (Flash)",
+      "genre": "Arcade",
+      "flash_archive_id": "jezzballSWF",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Level",
+          "levels": 10
+        }
+      ],
+      "stats": [
+        "Area%",
+        "Lives",
+        "Time"
+      ]
+    },
+    {
+      "id": "pac-xon",
+      "title": "Pac-Xon",
+      "genre": "Arcade",
+      "flash_archive_id": "pacxon_swf",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": true,
+      "setup": [
+        {
+          "label": "Level",
+          "levels": 8
+        }
+      ],
+      "stats": [
+        "Area%",
+        "Lives",
+        "Time"
+      ]
+    },
+    {
+      "id": "sandwich-stacker",
+      "title": "625 Sandwich Stacker",
+      "genre": "Arcade",
+      "flash_archive_id": "flash_625-sandwich-stacker",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Speed",
+          "choices": [
+            "Normal",
+            "Rush"
+          ]
+        }
+      ],
+      "stats": [
+        "Height",
+        "Ingredients",
+        "Lives"
+      ]
+    },
+    {
+      "id": "castle-defense",
+      "title": "Defend Your Castle",
+      "genre": "Action",
+      "flash_archive_id": "defendyourcastle_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Difficulty",
+          "choices": [
+            "Normal",
+            "Siege"
+          ]
+        }
+      ],
+      "stats": [
+        "Day",
+        "Kills",
+        "Castle HP"
+      ]
+    },
+    {
+      "id": "bloxorz",
+      "title": "Bloxorz",
+      "genre": "Puzzle",
+      "flash_archive_id": "bloxors",
+      "engine": "native",
+      "board": true,
+      "pointer": true,
+      "swipe": true,
+      "setup": [
+        {
+          "label": "Stage",
+          "levels": 12
+        }
+      ],
+      "stats": [
+        "Moves",
+        "Stage",
+        "Time"
+      ]
+    },
+    {
+      "id": "cursor-ten",
+      "title": "Cursor*10",
+      "genre": "Puzzle",
+      "flash_archive_id": "cursor10_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Mode",
+          "choices": [
+            "Classic",
+            "Speed"
+          ]
+        }
+      ],
+      "stats": [
+        "Floor",
+        "LivesLeft",
+        "Time"
+      ]
+    },
+    {
+      "id": "bubble-shooter",
+      "title": "Bubble Shooter",
+      "genre": "Puzzle",
+      "flash_archive_id": "bubble-shooter_swf",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Colors",
+          "choices": [
+            "6 Colors",
+            "8 Colors"
+          ]
+        }
+      ],
+      "stats": [
+        "Popped",
+        "Shots",
+        "Time"
+      ]
+    },
+    {
+      "id": "tetromino",
+      "title": "Flash Tetris",
+      "genre": "Puzzle",
+      "flash_archive_id": "flash-tetris",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": true,
+      "setup": [
+        {
+          "label": "Start Speed",
+          "choices": [
+            "Level 1",
+            "Level 5",
+            "Level 9"
+          ]
+        }
+      ],
+      "stats": [
+        "Lines",
+        "Level",
+        "Time"
+      ]
+    },
+    {
+      "id": "river-crossing",
+      "title": "Cannibals & Missionaries",
+      "genre": "Puzzle",
+      "flash_archive_id": "cannibals-missioneries",
+      "engine": "native",
+      "board": true,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Mode",
+          "choices": [
+            "Classic (3v3)",
+            "Challenge"
+          ]
+        }
+      ],
+      "stats": [
+        "Trips",
+        "Best",
+        "Time"
+      ]
+    },
+    {
+      "id": "simon-says",
+      "title": "Simon (Flash)",
+      "genre": "Memory",
+      "flash_archive_id": "1100_simon",
+      "engine": "native",
+      "board": true,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Speed",
+          "choices": [
+            "Classic",
+            "Fast"
+          ]
+        }
+      ],
+      "stats": [
+        "Round",
+        "Tones",
+        "Time"
+      ]
+    },
+    {
+      "id": "hardest-game",
+      "title": "The World's Hardest Game",
+      "genre": "Precision",
+      "flash_archive_id": "worlds-hardest-game",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Level",
+          "levels": 10
+        }
+      ],
+      "stats": [
+        "Level",
+        "Deaths",
+        "Time"
+      ]
+    },
+    {
+      "id": "red-remover",
+      "title": "Red Remover",
+      "genre": "Physics",
+      "flash_archive_id": "redremover_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Level",
+          "levels": 12
+        }
+      ],
+      "stats": [
+        "Removed",
+        "Level",
+        "Time"
+      ]
+    },
+    {
+      "id": "field-td",
+      "title": "Desktop Tower Defense",
+      "genre": "Tower Def",
+      "flash_archive_id": "desktop-tower-defence_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Difficulty",
+          "choices": [
+            "Easy",
+            "Normal",
+            "Hard"
+          ]
+        }
+      ],
+      "stats": [
+        "Wave",
+        "Kills",
+        "Lives"
+      ]
+    },
+    {
+      "id": "balloon-td",
+      "title": "Bloons Tower Defense",
+      "genre": "Tower Def",
+      "flash_archive_id": "BTD1_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Track",
+          "choices": [
+            "Classic",
+            "Hard"
+          ]
+        }
+      ],
+      "stats": [
+        "Round",
+        "Pops",
+        "Lives"
+      ]
+    }
+  ]
+}
