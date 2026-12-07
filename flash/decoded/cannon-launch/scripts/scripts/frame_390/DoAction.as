@@ -1,0 +1,1 @@
+removeMovieClip(_root.kitty);

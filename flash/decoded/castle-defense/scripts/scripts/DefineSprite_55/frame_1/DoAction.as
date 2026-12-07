@@ -1,0 +1,10 @@
+var xwalk = 0;
+var ywalk = 0;
+var xacc = (10 - random(2) * 20) * (random(20) / 100);
+var yacc = (10 - random(2) * 20) * (random(20) / 100);
+aColor = new Color(SQ1);
+aColorTransform = new Object();
+aColorTransform.ba = random(255);
+aColorTransform.ra = random(255);
+aColorTransform.ga = random(255);
+aColor.setTransform(aColorTransform);

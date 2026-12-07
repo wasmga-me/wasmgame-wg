@@ -1,0 +1,2 @@
+gotoAndStop("pauseLoop");
+play();

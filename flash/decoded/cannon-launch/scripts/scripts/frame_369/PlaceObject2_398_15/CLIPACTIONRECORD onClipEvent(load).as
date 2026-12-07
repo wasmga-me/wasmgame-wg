@@ -1,0 +1,3 @@
+onClipEvent(load){
+   active = true;
+}

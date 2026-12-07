@@ -1,0 +1,18 @@
+stop();
+_root.snd = true;
+this.createEmptyMovieClip(snd,-2000);
+aushol = new Sound(snd);
+aushol.attachSound("aushol");
+flutsch = new Sound(snd);
+flutsch.attachSound("flutsch");
+hepp = new Sound(snd);
+hepp.attachSound("hepp");
+hui = new Sound(snd);
+hui.attachSound("hui");
+ok = new Sound(snd);
+ok.attachSound("ok");
+schlag = new Sound(snd);
+schlag.attachSound("schlag");
+steck = new Sound(snd);
+steck.attachSound("aushol");
+spurtemp = 0;

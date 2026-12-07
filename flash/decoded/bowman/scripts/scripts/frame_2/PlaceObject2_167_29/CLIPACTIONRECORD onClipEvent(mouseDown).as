@@ -1,0 +1,15 @@
+onClipEvent(mouseDown){
+   drag = true;
+   this.yumi.gotoAndStop(2);
+   xzero = _xmouse;
+   yzero = _ymouse;
+   _root.gravity = 0.5;
+   _root.sign._visible = true;
+   _root.sign._x = _root._xmouse;
+   _root.sign._y = _root._ymouse;
+   nagasa = 3;
+   radian = 0;
+   muki = true;
+   kakudo = 0;
+   power = 0;
+}
