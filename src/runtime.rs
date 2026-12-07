@@ -32,6 +32,8 @@ pub struct Runtime<G: Game> {
     redraw: bool,
     /// the last frame drew (wg_drawn)
     drawn: bool,
+    /// best score set by host page (wg_best)
+    best: u32,
     /// the accessible board's text for the page, and what the last move
     /// said until the page reads it (board!)
     #[doc(hidden)]
@@ -53,6 +55,7 @@ impl<G: Game> Runtime<G> {
             picture: 0,
             redraw: true,
             drawn: false,
+            best: 0,
             a11y: (String::new(), String::new()),
         }
     }
@@ -136,6 +139,36 @@ impl<G: Game> Runtime<G> {
 
     pub fn drawn(&self) -> i32 {
         self.drawn as i32
+    }
+
+    /// wg_wheel: mouse wheel delta in hundredths of a line.
+    pub fn wheel(&mut self, hundredths: i32) {
+        self.pointer_events |= self.game.wheel(hundredths as f32 / 100.0);
+    }
+
+    /// wg_pinch: two-finger midpoint in screen pixels and spread in pixels (0 on lift).
+    pub fn pinch(&mut self, x: i32, y: i32, d: i32) {
+        let (px, py) = self.screen.to_plan(x, y);
+        let spread = if d <= 0 { 0.0 } else { d as f32 / self.screen.k };
+        self.pointer_events |= self.game.pinch(px, py, spread);
+    }
+
+    /// wg_dpr: device pixels per CSS pixel in hundredths.
+    pub fn set_dpr(&mut self, hundredths: i32) {
+        let dpr = (hundredths.max(50) as f32) / 100.0;
+        self.screen.dpr = dpr;
+        self.game.dpr(dpr);
+        self.redraw = true;
+    }
+
+    /// wg_best: sets best score when v >= 0 and returns current best score.
+    pub fn best(&mut self, v: i32) -> i32 {
+        if v >= 0 {
+            self.best = v as u32;
+            self.game.set_best(self.best);
+            self.redraw = true;
+        }
+        self.game.best().max(self.best) as i32
     }
 
     /// wg_state: where the page reads and writes the save.
@@ -309,6 +342,22 @@ macro_rules! game {
         #[unsafe(no_mangle)]
         pub extern "C" fn wg_state_loaded() -> i32 {
             WG_GAME.get().state_loaded()
+        }
+        #[unsafe(no_mangle)]
+        pub extern "C" fn wg_wheel(d: i32) {
+            WG_GAME.get().wheel(d)
+        }
+        #[unsafe(no_mangle)]
+        pub extern "C" fn wg_pinch(x: i32, y: i32, d: i32) {
+            WG_GAME.get().pinch(x, y, d)
+        }
+        #[unsafe(no_mangle)]
+        pub extern "C" fn wg_dpr(d: i32) {
+            WG_GAME.get().set_dpr(d)
+        }
+        #[unsafe(no_mangle)]
+        pub extern "C" fn wg_best(v: i32) -> i32 {
+            WG_GAME.get().best(v)
         }
     };
 }

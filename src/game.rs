@@ -42,6 +42,14 @@ pub trait Game: Sized + 'static {
     fn pointer(&mut self, _p: &Pointer) -> u32 {
         0
     }
+    /// Mouse wheel delta in lines (positive is down/out); returns `EV_*` bits.
+    fn wheel(&mut self, _lines: f32) -> u32 {
+        0
+    }
+    /// Two-finger pinch in plan units (`spread` is 0 when fingers lift); returns `EV_*` bits.
+    fn pinch(&mut self, _x: f32, _y: f32, _spread: f32) -> u32 {
+        0
+    }
     /// A key the pad doesn't cover (wg_key, from the page): the character's
     /// code point for single characters ('1' is 49), 8 Backspace, 127
     /// Delete. Digits come by physical key, so '0'..'9' on any layout and
@@ -68,13 +76,23 @@ pub trait Game: Sized + 'static {
         Self::PLAN
     }
     fn score(&self) -> u32;
+    /// Sets the board's current best score passed by the host page (`wg_best`).
+    fn set_best(&mut self, _best: u32) {}
+    /// Best score reported to the host page (`wg_best`).
+    fn best(&self) -> u32 {
+        0
+    }
+    /// Called when the host reports device-pixel ratio (`wg_dpr`).
+    fn dpr(&mut self, _dpr: f32) {}
     /// True from the moment the run is lost or won (no autosave from then).
     fn over(&self) -> bool {
         false
     }
     /// The run ended successfully. Separate from `over` so the host can
     /// distinguish campaign completion from defeat, including after loading.
-    fn won(&self) -> bool { false }
+    fn won(&self) -> bool {
+        false
+    }
     /// For a level picker (a catalog `setup` option with `levels`, whose
     /// choice is the level to start at, 0 for the first): the level the run
     /// is on now. The page remembers the furthest per device and offers

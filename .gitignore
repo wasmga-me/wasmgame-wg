@@ -1,2 +1,7 @@
 target/
 Cargo.lock
+games/target/
+games/out/
+flash/swfs/
+__pycache__/
+*.pyc
