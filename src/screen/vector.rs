@@ -3,7 +3,7 @@
 //! and sectors, seamless polylines, quadratic/cubic Bézier curves, arbitrary
 //! concave polygon fills, and affine-transformed paths.
 
-use core::f32::consts::{PI, TAU};
+use core::f32::consts::TAU;
 
 use super::shapes::{along_segment, round_box_dist};
 use super::{blend, mix, weight, Screen};
@@ -494,6 +494,3 @@ fn subdivide_cubic(
     subdivide_cubic(p0, m01, l1, mid, k, depth + 1, out);
     subdivide_cubic(mid, r1, m23, p3, k, depth + 1, out);
 }
-
-#[allow(dead_code)]
-const _PI_USED: f32 = PI;

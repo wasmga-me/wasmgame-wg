@@ -5,7 +5,7 @@ use core::f32::consts::TAU;
 
 use crate::{Rng, Screen};
 
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 struct Particle {
     x: f32,
     y: f32,
@@ -22,6 +22,24 @@ struct Particle {
     ring: bool,
 }
 
+impl Particle {
+    const EMPTY: Self = Self {
+        x: 0.0,
+        y: 0.0,
+        vx: 0.0,
+        vy: 0.0,
+        gravity: 0.0,
+        drag: 0.0,
+        r0: 0.0,
+        r1: 0.0,
+        color: 0,
+        alpha: 0.0,
+        age: 0,
+        life: 0,
+        ring: false,
+    };
+}
+
 /// Fixed-capacity particle pool with no heap allocations.
 pub struct Particles<const N: usize> {
     items: [Particle; N],
@@ -36,24 +54,7 @@ impl<const N: usize> Default for Particles<N> {
 
 impl<const N: usize> Particles<N> {
     pub const fn new() -> Self {
-        Particles {
-            items: [Particle {
-                x: 0.0,
-                y: 0.0,
-                vx: 0.0,
-                vy: 0.0,
-                gravity: 0.0,
-                drag: 0.0,
-                r0: 0.0,
-                r1: 0.0,
-                color: 0,
-                alpha: 0.0,
-                age: 0,
-                life: 0,
-                ring: false,
-            }; N],
-            cursor: 0,
-        }
+        Particles { items: [Particle::EMPTY; N], cursor: 0 }
     }
 
     pub fn reset(&mut self) {
@@ -169,10 +170,8 @@ struct Popup {
     life: i32,
 }
 
-impl Default for Popup {
-    fn default() -> Self {
-        Popup { buf: [0; 24], len: 0, x: 0.0, y: 0.0, size: 12.0, color: 0, age: 0, life: 0 }
-    }
+impl Popup {
+    const EMPTY: Self = Self { buf: [0; 24], len: 0, x: 0.0, y: 0.0, size: 12.0, color: 0, age: 0, life: 0 };
 }
 
 /// Floating score and callout popups with upward drift and fade.
@@ -189,10 +188,7 @@ impl<const N: usize> Default for Popups<N> {
 
 impl<const N: usize> Popups<N> {
     pub const fn new() -> Self {
-        Popups {
-            items: [Popup { buf: [0; 24], len: 0, x: 0.0, y: 0.0, size: 12.0, color: 0, age: 0, life: 0 }; N],
-            cursor: 0,
-        }
+        Popups { items: [Popup::EMPTY; N], cursor: 0 }
     }
 
     pub fn reset(&mut self) {
