@@ -11,7 +11,7 @@ use super::{blend, mix, weight, Screen};
 /// point is relative to the box's centre and folded into its first quarter:
 /// `qx`, `qy` are |x| and |y| less the half-size of the box's straight part.
 #[inline(always)]
-fn round_box_dist(qx: f32, qy: f32, r: f32) -> f32 {
+pub(super) fn round_box_dist(qx: f32, qy: f32, r: f32) -> f32 {
     if qx <= 0.0 && qy <= 0.0 {
         qx.max(qy) - r
     } else if qx <= 0.0 {
@@ -39,7 +39,7 @@ fn half_span(rx: f32, ry: f32, dy: f32) -> f32 {
 /// How far along the segment from a (with d = b - a, `inv` = 1 / |d|²) the
 /// point closest to p is, 0..1, and the squared distance to it.
 #[inline(always)]
-fn along_segment(ax: f32, ay: f32, dx: f32, dy: f32, inv: f32, px: f32, py: f32) -> (f32, f32) {
+pub(super) fn along_segment(ax: f32, ay: f32, dx: f32, dy: f32, inv: f32, px: f32, py: f32) -> (f32, f32) {
     let t = (((px - ax) * dx + (py - ay) * dy) * inv).clamp(0.0, 1.0);
     let (qx, qy) = (ax + t * dx - px, ay + t * dy - py);
     (t, qx * qx + qy * qy)

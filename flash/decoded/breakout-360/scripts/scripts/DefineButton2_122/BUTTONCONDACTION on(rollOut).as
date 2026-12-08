@@ -1,0 +1,3 @@
+on(rollOut){
+   jump = false;
+}

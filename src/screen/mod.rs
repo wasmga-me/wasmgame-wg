@@ -9,9 +9,10 @@ mod image;
 mod shapes;
 mod sprite;
 mod text;
+mod vector;
 
 use colour::weight;
-pub use colour::{blend, hex, mix, rgb};
+pub use colour::{blend, hex, hsv, mix, rgb, unrgb};
 pub use image::Image;
 pub use sprite::Sprite;
 pub use text::{add_glyphs, Glyph, Glyphs};
@@ -55,6 +56,8 @@ pub struct Screen {
     /// the plan's size
     pub pw: f32,
     pub ph: f32,
+    /// device pixels per CSS pixel, updated by `wg_dpr` (default 1.0)
+    pub dpr: f32,
     /// what the background layer was drawn for, 0 for nothing yet
     bg_key: u32,
     /// pixels outside it are left alone (see `set_clip`)
@@ -75,6 +78,7 @@ impl Screen {
             oy: 0.0,
             pw: 1.0,
             ph: 1.0,
+            dpr: 1.0,
             bg_key: 0,
             clip: Clip::default(),
         };
@@ -110,6 +114,27 @@ impl Screen {
         self.k = (self.sw as f32 / pw).min(self.sh as f32 / ph);
         self.ox = (self.sw as f32 - pw * self.k) / 2.0;
         self.oy = (self.sh as f32 - ph * self.k) / 2.0;
+    }
+
+    /// Temporarily offsets the plan origin by `(dx, dy)` in plan units (e.g. for camera shake or scroll).
+    pub fn with_offset(&mut self, dx: f32, dy: f32, draw: impl FnOnce(&mut Screen)) {
+        let (ox, oy) = (self.ox, self.oy);
+        self.ox += dx * self.k;
+        self.oy += dy * self.k;
+        draw(self);
+        (self.ox, self.oy) = (ox, oy);
+    }
+
+    /// Temporarily zooms by `zoom` around plan point `(cx, cy)` (centred on the plan viewport).
+    pub fn with_view(&mut self, cx: f32, cy: f32, zoom: f32, draw: impl FnOnce(&mut Screen)) {
+        let zoom = zoom.max(1e-4);
+        let (k, ox, oy) = (self.k, self.ox, self.oy);
+        let (vcx, vcy) = (self.sx(self.pw * 0.5), self.sy(self.ph * 0.5));
+        self.k = k * zoom;
+        self.ox = vcx - cx * self.k;
+        self.oy = vcy - cy * self.k;
+        draw(self);
+        (self.k, self.ox, self.oy) = (k, ox, oy);
     }
 
     /// The visible area in plan units (wider or taller than the plan when

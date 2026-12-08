@@ -1,0 +1,2 @@
+oldro = _rotation;
+stop();

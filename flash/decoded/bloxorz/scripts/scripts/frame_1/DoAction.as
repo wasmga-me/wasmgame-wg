@@ -1,0 +1,2 @@
+stop();
+Stage.showMenu = false;

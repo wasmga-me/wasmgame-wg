@@ -1,0 +1,15 @@
+stopAllSounds();
+_root.bytesLoaded = _root.getBytesLoaded();
+_root.bytesTotal = _root.getBytesTotal();
+_root.percentLoaded = Math.round(100 * (_root.bytesLoaded / _root.bytesTotal));
+_root.percentLoadedText = _root.percentLoaded + "%";
+_root.bar.gotoAndStop(percentLoaded);
+Stage.scaleMode = "noScale";
+Stage.showMenu = false;
+_quality = "high";
+urlStart = _url.indexOf("://") + 3;
+urlEnd = _url.indexOf("/",urlStart);
+domain = _url.substring(urlStart,urlEnd);
+LastDot = domain.lastIndexOf(".") - 1;
+domEnd = domain.lastIndexOf(".",LastDot) + 1;
+domain = domain.substring(domEnd,domain.length);

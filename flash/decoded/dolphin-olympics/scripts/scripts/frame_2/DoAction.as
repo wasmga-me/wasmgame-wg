@@ -1,0 +1,2 @@
+gotoAndStop("preLoader");
+play();

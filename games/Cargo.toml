@@ -1,0 +1,51 @@
+[workspace]
+resolver = "2"
+members = [
+    "helicopter",
+    "lunar-lander",
+    "cubefield",
+    "avalanche",
+    "dont-shoot-puppy",
+    "pingu-throw",
+    "cannon-launch",
+    "bowman",
+    "artillery-tanks",
+    "line-rider",
+    "fishy",
+    "pac-maze",
+    "invaders",
+    "asteroids",
+    "frogger",
+    "curveball",
+    "jezzball",
+    "pac-xon",
+    "sandwich-stacker",
+    "castle-defense",
+    "bloxorz",
+    "cursor-ten",
+    "bubble-shooter",
+    "tetromino",
+    "river-crossing",
+    "simon-says",
+    "hardest-game",
+    "red-remover",
+    "field-td",
+    "balloon-td",
+    "gold-miner",
+    "bloons-archer",
+    "gem-swap",
+    "neave-pong",
+    "dolphin-olympics",
+    "qwop",
+    "shift-puzzle",
+    "duck-hunt",
+    "breakout-360",
+    "age-of-war",
+]
+
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "debuginfo"

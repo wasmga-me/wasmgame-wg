@@ -60,3 +60,29 @@ pub fn mix(c: u32, d: u32, t: f32) -> u32 {
 pub(crate) fn weight(cov: f32, alpha: f32) -> u32 {
     (cov * alpha * 256.0) as u32
 }
+
+/// Extracts `(r, g, b)` channels from a packed `0xAABBGGRR` colour.
+pub const fn unrgb(c: u32) -> (u8, u8, u8) {
+    (c as u8, (c >> 8) as u8, (c >> 16) as u8)
+}
+
+/// Colour from hue (`0.0..1.0`, wraps), saturation (`0.0..=1.0`), and value (`0.0..=1.0`).
+pub fn hsv(h: f32, s: f32, v: f32) -> u32 {
+    let h = h.rem_euclid(1.0) * 6.0;
+    let s = s.clamp(0.0, 1.0);
+    let v = v.clamp(0.0, 1.0);
+    let i = h.floor() as i32;
+    let f = h - i as f32;
+    let p = v * (1.0 - s);
+    let q = v * (1.0 - s * f);
+    let t = v * (1.0 - s * (1.0 - f));
+    let (r, g, b) = match i % 6 {
+        0 => (v, t, p),
+        1 => (q, v, p),
+        2 => (p, v, t),
+        3 => (p, q, v),
+        4 => (t, p, v),
+        _ => (v, p, q),
+    };
+    rgb((r * 255.0 + 0.5) as u8, (g * 255.0 + 0.5) as u8, (b * 255.0 + 0.5) as u8)
+}

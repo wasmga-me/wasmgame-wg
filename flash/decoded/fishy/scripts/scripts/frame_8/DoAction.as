@@ -1,0 +1,10 @@
+SFXburp = new Sound();
+SFXburp.attachSound("_eat.wav");
+SFXsplash = new Sound();
+SFXsplash.attachSound("_splash.wav");
+SFXsploosh = new Sound();
+SFXsploosh.attachSound("_sploosh.wav");
+SFXkoi = new Sound();
+SFXkoi.attachSound("_koi.wav");
+var sound = 1;
+var qual = 1;

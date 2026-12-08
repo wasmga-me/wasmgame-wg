@@ -1,0 +1,15 @@
+var txt;
+var fc;
+var lvl;
+level.text = txt;
+levelNum.num.text = lvl;
+levelNum.filters = [new flash.filters.GlowFilter(16750848,0.8,5,5,2,3)];
+lineStyle(2,0,100);
+beginFill(fc,100);
+moveTo(0,0);
+lineTo(60,0);
+lineTo(60,30);
+lineTo(0,30);
+lineTo(0,0);
+endFill();
+cacheAsBitmap = true;

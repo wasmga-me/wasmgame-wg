@@ -1,0 +1,11 @@
+p2score = "0";
+p1score = "0";
+ballsize = "8";
+speedx = "-4";
+speedy = "2";
+gameleft = "0";
+gameright = "400";
+gametop = "12";
+gamebottom = "284";
+movespeed = "1";
+pause = "30";

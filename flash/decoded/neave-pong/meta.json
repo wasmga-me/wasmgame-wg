@@ -1,0 +1,70 @@
+{
+  "id": "neave-pong",
+  "title": "Pong (Neave)",
+  "archive_id": "pong-neave",
+  "swf_url": "https://archive.org/download/pong-neave/dagobah_pong_original.swf",
+  "script_files": 16,
+  "script_lines": 174,
+  "sample_scripts": [
+    "scripts/scripts/DefineButton2_10/BUTTONCONDACTION on(press).as",
+    "scripts/scripts/DefineButton2_3/BUTTONCONDACTION on(release).as",
+    "scripts/scripts/DefineButton2_6/BUTTONCONDACTION on(release).as",
+    "scripts/scripts/DefineButton2_8/BUTTONCONDACTION on(press).as",
+    "scripts/scripts/DefineSprite_13/frame_1/DoAction.as",
+    "scripts/scripts/DefineSprite_13/frame_10/DoAction.as",
+    "scripts/scripts/DefineSprite_13/frame_5/DoAction.as",
+    "scripts/scripts/DefineSprite_24/frame_1/DoAction.as",
+    "scripts/scripts/frame_1/DoAction.as",
+    "scripts/scripts/frame_127/DoAction.as",
+    "scripts/scripts/frame_2/DoAction.as",
+    "scripts/scripts/frame_3/DoAction.as",
+    "scripts/scripts/frame_4/DoAction.as",
+    "scripts/scripts/frame_5/DoAction.as",
+    "scripts/scripts/frame_6/DoAction.as",
+    "scripts/scripts/frame_67/DoAction.as"
+  ],
+  "file": "neave-pong.swf",
+  "sha256": "16c9ce7622fd0a711a9d7d643b52203e7b66fa03554c0f87351920fa9fe086cc",
+  "size_bytes": 6574,
+  "signature": "FWS",
+  "swf_version": 4,
+  "avm": "AVM1 (AS1/AS2)",
+  "uncompressed_length": 6574,
+  "stage_width": 400.0,
+  "stage_height": 300.0,
+  "fps": 32.0,
+  "frame_count": 127,
+  "bg_color": "#000000",
+  "palette": [
+    "#ffffff"
+  ],
+  "frame_labels": [
+    "start",
+    "loop",
+    "action",
+    "nextball",
+    "p1win",
+    "p2win"
+  ],
+  "symbol_classes": [],
+  "strings_sample": [
+    "www.neave.com/webgames",
+    "EXIT"
+  ],
+  "tag_counts": {
+    "ShowFrame": 127,
+    "PlaceObject2": 36,
+    "Tag28": 23,
+    "DefineShape": 14,
+    "DoAction": 8,
+    "DefineSprite": 6,
+    "FrameLabel": 6,
+    "DefineButton2": 4,
+    "DefineEditText": 3,
+    "DefineSound": 2,
+    "SetBackgroundColor": 1,
+    "SoundStreamHead2": 1,
+    "Tag48": 1,
+    "End": 1
+  }
+}

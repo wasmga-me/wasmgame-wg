@@ -1,0 +1,2 @@
+stopAllSounds();
+_quality = "LOW";

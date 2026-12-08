@@ -155,3 +155,17 @@ the screen and its clip, then `shapes.rs`, `text.rs`, `background.rs`,
 pixels by hash, so a change that should leave the picture alone proves it;
 when a change means to alter it, update the hashes the test prints. Run
 `cargo fmt` before committing.
+
+## Engine extensions
+
+- **Math & collisions (`wg::geom`)**: `Plain`-safe `Vec2` and `Rect`, 3D perspective `Camera3D` (`to_cam`, `project`, `project_seg`), Flash-compatible 2D affine `Transform` (`trs`, `then`, `apply`, `invert`), `closest_on_seg`, `dist_to_seg`, `seg_intersect`, `circle_vs_circle`, `circle_vs_rect`, `circle_vs_seg`, `swept_circle_vs_seg`, `obb_vs_obb`, and `point_in_poly`.
+- **Grid & pathfinding (`wg::grid`)**: allocation-friendly `bfs_flow`, `flow_step`, `flood_region`, and offset-row `hex_neighbors`.
+- **Easings & smoothing (`wg::tween`)**: Robert Penner easing curves (`linear`, `in_quad`, `out_quad`, `in_out_quad`, `in_cubic`, `out_cubic`, `in_out_cubic`, `out_quart`, `smoothstep`, `in_back`, `out_back`, `out_elastic`, `out_bounce`) plus `lerp`, `approach`, `damp`, `angle_diff`, and `angle_approach`.
+- **Transient FX (`wg::fx`)**: allocation-free `Particles<N>`, `Popups<N>`, `Trail<N>`, and `Shake` pools kept outside `Save`.
+- **Vector drawing & camera scopes (`Screen`)**: `rect_grad_h`, `rect_outline`, `rect_turned`, `disc_grad`, `arc`, `sector`, `polyline`, `quad_bezier`, `cubic_bezier`, `quad`, arbitrary concave `fill_poly`, transformed `fill_poly_xf` / `polyline_xf`, `hsv` / `unrgb`, plus `with_offset` and `with_view`.
+- **Additional host exports**: `Game::wheel` (`wg_wheel`), `Game::pinch` (`wg_pinch`), `Game::set_best`/`best` (`wg_best`), `Game::dpr` (`wg_dpr` updating `Screen::dpr`), `Board::ARROWS` / `Board::way` (`wg_a11y_arrows`, `WG_A11Y_WAY`), and `controls::Icon::{FastForward, Pause}`.
+
+## Classic Flash Games in Native Wasm
+
+`tools/flash/` contains the SWF binary parser (`swf_decode.py`) and ActionScript fetcher/decompiler (`fetch_and_decode.py`, powered by JPEXS `ffdec`), whose decoded outputs live in `flash/decoded/<id>/`. `games/` contains 40 classic Flash games rewritten from those decoded sources in native Rust on `wasmgame-wg`, along with `games/build.sh`, `games/verify_wasm.mjs`, `games/catalog.json`, and `games/index.html`.
+

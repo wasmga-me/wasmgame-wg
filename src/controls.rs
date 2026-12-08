@@ -16,6 +16,10 @@ pub enum Icon {
     Undo,
     /// start what was set up (Hive Guard's bees): a play triangle, gold and bigger
     Go,
+    /// toggle fast-forward speed (e.g. 2x wave speed in tower defense)
+    FastForward,
+    /// pause or toggle simulation state
+    Pause,
 }
 
 /// A button's colours: the disc, the icon on it and the shadow under it.
@@ -154,6 +158,17 @@ impl Button {
             Icon::Go => {
                 let h = 0.57 * r;
                 s.tri((x - 0.6 * h, y - h), (x - 0.6 * h, y + h), (x + 1.00 * h, y), ink, a);
+            }
+            Icon::FastForward => {
+                let h = 4.5 * k;
+                s.tri((x - 5.2 * k, y - h), (x - 5.2 * k, y + h), (x + 0.4 * k, y), ink, a);
+                s.tri((x + 0.2 * k, y - h), (x + 0.2 * k, y + h), (x + 5.8 * k, y), ink, a);
+            }
+            Icon::Pause => {
+                let bw = 2.6 * k;
+                let bh = 9.4 * k;
+                s.rect(x - 4.0 * k, y - bh * 0.5, bw, bh, bw * 0.4, ink, a);
+                s.rect(x + 1.4 * k, y - bh * 0.5, bw, bh, bw * 0.4, ink, a);
             }
         }
     }

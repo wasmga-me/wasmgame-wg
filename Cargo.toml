@@ -1,6 +1,6 @@
 [package]
 name = "wasmgame-wg"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "The wasmga.me native game ABI (wg.h) and smooth drawing (wgfb.h, wgview.h) for games written in Rust"
 license = "MIT AND OFL-1.1"
@@ -9,6 +9,7 @@ repository = "https://github.com/wasmga-me/wasmgame-wg"
 readme = "README.md"
 keywords = ["wasm", "webassembly", "game", "engine", "wasmgame"]
 categories = ["game-engines", "wasm"]
+exclude = ["flash/**", "games/**", "tools/flash/**"]
 
 [lib]
 name = "wg"

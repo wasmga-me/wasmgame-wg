@@ -1,0 +1,10 @@
+sk_url = "http://www.skybox.org/cgi-bin/breakout/sk.pl";
+game_title = "breakout";
+game_author = "skybox";
+anonymous_name = "Anoniem";
+script_timeout = 10;
+highscorecomment = "Loading";
+script_timeout = getTimer() / 1000 + script_timeout;
+loadVariables(sk_url,this,"POST");
+_root.gotohighscore = false;
+play();

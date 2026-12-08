@@ -16,9 +16,14 @@ pub const STATUS: i32 = 1;
 pub const SAID: i32 = 2;
 #[doc(hidden)]
 pub const KEYS: i32 = 3;
+#[doc(hidden)]
+pub const WAY: i32 = 4;
 
 /// A board game, played on the page's accessible grid too.
 pub trait Board: Game {
+    /// True when the arrow keys belong to the game's own moves (e.g. sliding tiles)
+    /// and Shift+arrows move focus between squares (`wg_a11y_arrows`).
+    const ARROWS: bool = false;
     /// The board's size in squares, (cols, rows); `None` while none shows.
     fn grid(&self) -> Option<(i32, i32)>;
     /// The square the game's cursor is on.
@@ -35,6 +40,10 @@ pub trait Board: Game {
     /// to `cell`, which then says it ("tube 3", "red screw").
     fn cell_box(&self, _x: i32, _y: i32) -> Option<(f32, f32, f32, f32)> {
         None
+    }
+    /// Label for slide button `dir` (0..=3: up, right, down, left) when `ARROWS` is true.
+    fn way(&self, _dir: i32) -> &'static str {
+        ""
     }
     /// The run so far (mines left, time), read out on I.
     fn status(&self, out: &mut String);
@@ -60,6 +69,10 @@ macro_rules! board {
         #[unsafe(no_mangle)]
         pub extern "C" fn wg_a11y_grid() -> i32 {
             <$t as $crate::Board>::grid(&WG_GAME.get().game).map_or(0, |(c, r)| c << 16 | r)
+        }
+        #[unsafe(no_mangle)]
+        pub extern "C" fn wg_a11y_arrows() -> i32 {
+            <$t as $crate::Board>::ARROWS as i32
         }
         #[unsafe(no_mangle)]
         pub extern "C" fn wg_a11y_cursor() -> i32 {
@@ -112,6 +125,7 @@ macro_rules! board {
                 // read once: `said` is left empty
                 $crate::board::SAID => ::core::mem::swap(out, said),
                 $crate::board::KEYS => out.push_str(<$t as $crate::Board>::keys(&rt.game)),
+                $crate::board::WAY => out.push_str(<$t as $crate::Board>::way(&rt.game, x)),
                 _ => {}
             }
             out.len() as i32
