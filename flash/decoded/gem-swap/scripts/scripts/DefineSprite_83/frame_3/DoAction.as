@@ -1,0 +1,2 @@
+active = sync();
+prevFrame();

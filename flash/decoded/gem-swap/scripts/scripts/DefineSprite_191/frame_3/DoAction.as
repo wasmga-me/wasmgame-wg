@@ -1,0 +1,2 @@
+active = view();
+prevFrame();

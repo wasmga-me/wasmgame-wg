@@ -1,0 +1,3 @@
+onClipEvent(mouseMove){
+   Mouse.hide();
+}

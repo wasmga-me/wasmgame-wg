@@ -1,6 +1,6 @@
 # Decoded Classic Flash Games (SWF & ActionScript)
 
-Fetched **30** classic Flash `.swf` files from the Internet Archive Software Library, parsed their binary SWF headers/tags (`tools/flash/swf_decode.py`), and decompiled their ActionScript sources with JPEXS Free Flash Decompiler (`ffdec`).
+Fetched **40** classic Flash `.swf` files from the Internet Archive Software Library, parsed their binary SWF headers/tags (`tools/flash/swf_decode.py`), and decompiled their ActionScript sources with JPEXS Free Flash Decompiler (`ffdec`).
 
 | # | ID | Title | SWF / VM | Stage | FPS | AS Files | AS Lines | Source |
 |---|---|---|---|---|---|---|---|---|
@@ -34,3 +34,13 @@ Fetched **30** classic Flash `.swf` files from the Internet Archive Software Lib
 | 28 | `red-remover` | Red Remover | v9 AVM2 (AS3) | 640x480 | 40.0 | 140 | 24816 | [redremover_flash](https://archive.org/details/redremover_flash) |
 | 29 | `field-td` | Desktop Tower Defense | v8 AVM1 (AS1/AS2) | 700x500 | 32.0 | 133 | 7669 | [desktop-tower-defence_flash](https://archive.org/details/desktop-tower-defence_flash) |
 | 30 | `balloon-td` | Bloons Tower Defense | v8 AVM1 (AS1/AS2) | 640x480 | 40.0 | 157 | 4347 | [BTD1_flash](https://archive.org/details/BTD1_flash) |
+| 31 | `gold-miner` | Gold Miner | v5 AVM1 (AS1/AS2) | 550x400 | 18.0 | 239 | 1003 | [1100_gold_miner](https://archive.org/details/1100_gold_miner) |
+| 32 | `bloons-archer` | Bloons | v8 AVM1 (AS1/AS2) | 640x480 | 50.0 | 259 | 3788 | [bloons_old](https://archive.org/details/bloons_old) |
+| 33 | `gem-swap` | Bejeweled (Flash) | v6 AVM1 (AS1/AS2) | 468x342 | 29.0 | 159 | 3236 | [flash_bejeweled](https://archive.org/details/flash_bejeweled) |
+| 34 | `neave-pong` | Pong (Neave) | v4 AVM1 (AS1/AS2) | 400x300 | 32.0 | 16 | 174 | [pong-neave](https://archive.org/details/pong-neave) |
+| 35 | `dolphin-olympics` | Dolphin Olympics | v8 AVM1 (AS1/AS2) | 640x480 | 31.0 | 182 | 11182 | [dolphin_olympics_](https://archive.org/details/dolphin_olympics_) |
+| 36 | `qwop` | QWOP | v9 AVM2 (AS3) | 640x400 | 30.0 | 128 | 15419 | [qwop_flash](https://archive.org/details/qwop_flash) |
+| 37 | `shift-puzzle` | SHIFT | v9 AVM1 (AS1/AS2) | 500x500 | 25.0 | 36 | 653 | [shift_flash](https://archive.org/details/shift_flash) |
+| 38 | `duck-hunt` | Duck Hunt (Flash) | v5 AVM1 (AS1/AS2) | 550x400 | 12.0 | 28 | 111 | [1100_duck_hunt](https://archive.org/details/1100_duck_hunt) |
+| 39 | `breakout-360` | Breakout 360 | v5 AVM1 (AS1/AS2) | 300x350 | 24.0 | 200 | 1273 | [1100_break_out_360](https://archive.org/details/1100_break_out_360) |
+| 40 | `age-of-war` | Age of War | v9 AVM1 (AS1/AS2) | 650x450 | 40.0 | 319 | 3399 | [flash_age_of_war](https://archive.org/details/flash_age_of_war) |

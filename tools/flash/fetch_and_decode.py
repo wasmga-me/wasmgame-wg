@@ -55,13 +55,22 @@ PRIMARY_GAMES = [
     ("red-remover", "Red Remover", "redremover_flash", "redremover.swf"),
     ("field-td", "Desktop Tower Defense", "desktop-tower-defence_flash", "DesktopTowerDefence.swf"),
     ("balloon-td", "Bloons Tower Defense", "BTD1_flash", "bloonstd.swf"),
-]
-
-RESERVE_GAMES = [
     ("gold-miner", "Gold Miner", "1100_gold_miner", "gold_miner.swf"),
     ("bloons-archer", "Bloons", "bloons_old", "bloons_old.swf"),
     ("gem-swap", "Bejeweled (Flash)", "flash_bejeweled", "Bejeweled.swf"),
     ("neave-pong", "Pong (Neave)", "pong-neave", "dagobah_pong_original.swf"),
+    ("dolphin-olympics", "Dolphin Olympics", "dolphin_olympics_", "769.swf"),
+    ("qwop", "QWOP", "qwop_flash", "qwop.swf"),
+    ("shift-puzzle", "SHIFT", "shift_flash", "shift-751817f.swf"),
+    ("duck-hunt", "Duck Hunt (Flash)", "1100_duck_hunt", "duck_hunt.swf"),
+    ("breakout-360", "Breakout 360", "1100_break_out_360", "break_out_360.swf"),
+    ("age-of-war", "Age of War", "flash_age_of_war", "age_of_war.swf"),
+]
+
+RESERVE_GAMES = [
+    ("multitask", "Multitask", "multitask_flash", "multitask.swf"),
+    ("snake-trouble", "Snake Trouble", "snake_trouble", "snake.swf"),
+    ("raft-wars", "Raft Wars 2", "miniclip_raft_wars_2", "raftwars2.swf"),
 ]
 
 
@@ -192,13 +201,14 @@ def verify() -> int:
         print(
             f"{idx:>2}  {gid:20s} {g['avm']:14s} {stage:9s} {g['fps']:>5.1f} {len(files):>6d} {g['script_lines']:>7d}  {g['title']}"
         )
+    target = len(PRIMARY_GAMES)
     print(f"\nVerified {ok}/{len(games)} decoded Flash games with ActionScript sources.")
-    return 0 if ok == 30 and len(games) == 30 else 1
+    return 0 if ok == target and len(games) == target else 1
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--verify", action="store_true", help="Verify all 30 decoded games on disk")
+    ap.add_argument("--verify", action="store_true", help="Verify all decoded games on disk")
     ap.add_argument("--only", nargs="*", help="Only process specific game IDs")
     args = ap.parse_args()
     if args.verify:
@@ -247,7 +257,7 @@ def main() -> int:
         order = {e[0]: i for i, e in enumerate(PRIMARY_GAMES + RESERVE_GAMES)}
         records.sort(key=lambda r: order.get(r["id"], 999))
         write_docs(records)
-    return 0 if (args.only or len(records) == 30) else 1
+    return 0 if (args.only or len(records) == len(PRIMARY_GAMES)) else 1
 
 
 if __name__ == "__main__":
