@@ -31,6 +31,16 @@ members = [
     "red-remover",
     "field-td",
     "balloon-td",
+    "gold-miner",
+    "bloons-archer",
+    "gem-swap",
+    "neave-pong",
+    "dolphin-olympics",
+    "qwop",
+    "shift-puzzle",
+    "duck-hunt",
+    "breakout-360",
+    "age-of-war",
 ]
 
 [profile.release]

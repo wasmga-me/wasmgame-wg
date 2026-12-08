@@ -167,5 +167,5 @@ when a change means to alter it, update the hashes the test prints. Run
 
 ## Classic Flash Games in Native Wasm
 
-`tools/flash/` contains the SWF binary parser (`swf_decode.py`) and ActionScript fetcher/decompiler (`fetch_and_decode.py`, powered by JPEXS `ffdec`), whose decoded outputs live in `flash/decoded/<id>/`. `games/` contains 30 classic Flash games rewritten from those decoded sources in native Rust on `wasmgame-wg`, along with `games/build.sh`, `games/verify_wasm.mjs`, `games/catalog.json`, and `games/index.html`.
+`tools/flash/` contains the SWF binary parser (`swf_decode.py`) and ActionScript fetcher/decompiler (`fetch_and_decode.py`, powered by JPEXS `ffdec`), whose decoded outputs live in `flash/decoded/<id>/`. `games/` contains 40 classic Flash games rewritten from those decoded sources in native Rust on `wasmgame-wg`, along with `games/build.sh`, `games/verify_wasm.mjs`, `games/catalog.json`, and `games/index.html`.
 

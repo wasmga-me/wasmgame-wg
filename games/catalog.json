@@ -703,6 +703,241 @@
         "Pops",
         "Lives"
       ]
+    },
+    {
+      "id": "gold-miner",
+      "title": "Gold Miner",
+      "genre": "Arcade",
+      "flash_archive_id": "1100_gold_miner",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Mode",
+          "choices": [
+            "Classic",
+            "Rush"
+          ]
+        }
+      ],
+      "stats": [
+        "Stage",
+        "Gold$",
+        "Time"
+      ]
+    },
+    {
+      "id": "bloons-archer",
+      "title": "Bloons",
+      "genre": "Puzzle",
+      "flash_archive_id": "bloons_old",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Stage",
+          "levels": 12
+        }
+      ],
+      "stats": [
+        "Popped",
+        "Darts",
+        "Stage"
+      ]
+    },
+    {
+      "id": "gem-swap",
+      "title": "Bejeweled (Flash)",
+      "genre": "Puzzle",
+      "flash_archive_id": "flash_bejeweled",
+      "engine": "native",
+      "board": true,
+      "pointer": true,
+      "swipe": true,
+      "setup": [
+        {
+          "label": "Mode",
+          "choices": [
+            "Classic",
+            "Time Trial"
+          ]
+        }
+      ],
+      "stats": [
+        "Matches",
+        "Level",
+        "MaxCombo"
+      ]
+    },
+    {
+      "id": "neave-pong",
+      "title": "Pong (Neave)",
+      "genre": "Sports",
+      "flash_archive_id": "pong-neave",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Speed",
+          "choices": [
+            "Classic",
+            "Turbo"
+          ]
+        }
+      ],
+      "stats": [
+        "You",
+        "CPU",
+        "Rally"
+      ]
+    },
+    {
+      "id": "dolphin-olympics",
+      "title": "Dolphin Olympics",
+      "genre": "Stunt",
+      "flash_archive_id": "dolphin_olympics_",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Session",
+          "choices": [
+            "2 Minutes",
+            "Extended"
+          ]
+        }
+      ],
+      "stats": [
+        "MaxAlt",
+        "Tricks",
+        "BestJump"
+      ]
+    },
+    {
+      "id": "qwop",
+      "title": "QWOP",
+      "genre": "Physics",
+      "flash_archive_id": "qwop_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Balance",
+          "choices": [
+            "Pure QWOP",
+            "Assisted"
+          ]
+        }
+      ],
+      "stats": [
+        "Meters",
+        "BestM",
+        "Time"
+      ]
+    },
+    {
+      "id": "shift-puzzle",
+      "title": "SHIFT",
+      "genre": "Puzzle",
+      "flash_archive_id": "shift_flash",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Room",
+          "levels": 12
+        }
+      ],
+      "stats": [
+        "Room",
+        "Shifts",
+        "Time"
+      ]
+    },
+    {
+      "id": "duck-hunt",
+      "title": "Duck Hunt (Flash)",
+      "genre": "Shooter",
+      "flash_archive_id": "1100_duck_hunt",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Mode",
+          "choices": [
+            "Ducks",
+            "Clay Skeet"
+          ]
+        }
+      ],
+      "stats": [
+        "Round",
+        "Hits",
+        "Accuracy%"
+      ]
+    },
+    {
+      "id": "breakout-360",
+      "title": "Breakout 360",
+      "genre": "Arcade",
+      "flash_archive_id": "1100_break_out_360",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Speed",
+          "choices": [
+            "Standard",
+            "Fast"
+          ]
+        }
+      ],
+      "stats": [
+        "Ring",
+        "Bricks",
+        "Lives"
+      ]
+    },
+    {
+      "id": "age-of-war",
+      "title": "Age of War",
+      "genre": "Strategy",
+      "flash_archive_id": "flash_age_of_war",
+      "engine": "native",
+      "board": false,
+      "pointer": true,
+      "swipe": false,
+      "setup": [
+        {
+          "label": "Difficulty",
+          "choices": [
+            "Normal",
+            "Harder",
+            "Impossible"
+          ]
+        }
+      ],
+      "stats": [
+        "Age",
+        "Kills",
+        "BaseHP"
+      ]
     }
   ]
 }

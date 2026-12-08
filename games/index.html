@@ -154,8 +154,8 @@
 <body>
 <aside>
   <header>
-    <h1>Flash -> Native Wasm (30)</h1>
-    <input id="filter" placeholder="Filter 30 classic games..." />
+    <h1 id="sidebar-title">Flash -> Native Wasm (40)</h1>
+    <input id="filter" placeholder="Filter 40 classic games..." />
   </header>
   <div id="game-list"></div>
 </aside>
@@ -463,6 +463,8 @@ filterEl.oninput = () => renderList(filterEl.value);
 
 fetch("./catalog.json").then((r) => r.json()).then((cat) => {
   catalog = cat;
+  document.getElementById("sidebar-title").textContent = `Flash -> Native Wasm (${cat.games.length})`;
+  filterEl.placeholder = `Filter ${cat.games.length} classic games...`;
   renderList();
   if (cat.games.length) loadGame(cat.games[0]);
 });

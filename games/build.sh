@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds all 30 native Rust games in this workspace to freestanding WebAssembly
+# Builds all 40 native Rust games in this workspace to freestanding WebAssembly
 # modules in games/out/<id>/<id>.wasm with demangled function names.
 set -e
 cd "$(dirname "$0")"
